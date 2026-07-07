@@ -1,0 +1,1473 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+:root {
+    --pink: #ff7eb3;
+    --pink-light: #ff9ecd;
+    --peach: #ffbf8a;
+    --peach-light: #ffd4a8;
+    --mint: #6ed4a0;
+    --mint-light: #a8e6c7;
+    --lavender: #b388e0;
+    --lavender-light: #d4b8f0;
+    --soft-yellow: #ffe88a;
+    --light-blue: #7ec8e3;
+    --rose-gold: #f7c5cc;
+    --coral: #ff8a80;
+    --text-dark: #3d3d5c;
+    --text-light: #7a7a9a;
+    --text-muted: #b0b0c8;
+    --glass: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.08);
+    --shadow-glow-pink: 0 8px 32px rgba(255, 126, 179, 0.25);
+    --shadow-glow-lavender: 0 8px 32px rgba(179, 136, 224, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Quicksand", sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e8f5e9, #fff3e0, #e3f2fd);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(ellipse at 15% 50%, rgba(255, 126, 179, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 30%, rgba(179, 136, 224, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 85%, rgba(110, 212, 160, 0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 15%, rgba(255, 191, 138, 0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 92% 75%, rgba(126, 200, 227, 0.10) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+    animation: bgShift 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--pink-light), var(--lavender-light));
+    border-radius: 10px;
+}
+
+/* ─── NAVBAR ─── */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.9rem 2.5rem;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    transition: all 0.4s ease;
+}
+
+.navbar .logo {
+    font-family: "Dancing Script", cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+    position: relative;
+}
+
+.navbar .logo::after {
+    content: " ✨";
+    -webkit-text-fill-color: initial;
+    background: none;
+}
+
+.navbar .nav-links {
+    display: flex;
+    gap: 0.3rem;
+    list-style: none;
+}
+
+.navbar .nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 100px;
+    transition: all 0.3s ease;
+    position: relative;
+    letter-spacing: 0.01em;
+}
+
+.navbar .nav-links a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 100px;
+    background: linear-gradient(135deg, var(--pink-light), var(--lavender-light));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.navbar .nav-links a:hover::before,
+.navbar .nav-links a.active::before {
+    opacity: 0.25;
+}
+
+.navbar .nav-links a:hover {
+    transform: translateY(-1px);
+}
+
+.navbar .nav-links a.active {
+    background: transparent;
+    font-weight: 700;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 1001;
+}
+
+.hamburger span {
+    width: 26px;
+    height: 2.5px;
+    background: var(--text-dark);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* ─── MAIN ─── */
+.main-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 4.5rem;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+}
+
+/* ─── GLASS CARD ─── */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+
+.glass:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ─── PAGE TITLES ─── */
+.page-title {
+    font-family: "Dancing Script", cursive;
+    font-size: 3.2rem;
+    text-align: center;
+    margin-bottom: 0.6rem;
+    background: linear-gradient(135deg, var(--pink), var(--lavender), var(--mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+}
+
+.page-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 2.8rem;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ─── TOUCH ─── */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a, button, .gallery-item, .envelope, .birthday-card-wrapper, .candle {
+    touch-action: manipulation;
+}
+
+/* ─── HERO ─── */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 92vh;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "✨ 🎂 🎈 ❤️";
+    position: absolute;
+    top: 8%;
+    left: 5%;
+    font-size: 2rem;
+    opacity: 0.15;
+    transform: rotate(-10deg);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "❤️ 🎈 🎂 ✨";
+    position: absolute;
+    bottom: 10%;
+    right: 5%;
+    font-size: 2rem;
+    opacity: 0.15;
+    transform: rotate(10deg);
+    pointer-events: none;
+}
+
+.hero .sparkle-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.sparkle {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: sparkleFloat 6s ease-in-out infinite;
+    opacity: 0;
+}
+
+.sparkle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+.sparkle:nth-child(2) { left: 90%; top: 30%; animation-delay: 1s; }
+.sparkle:nth-child(3) { left: 20%; top: 80%; animation-delay: 2s; }
+.sparkle:nth-child(4) { left: 80%; top: 70%; animation-delay: 0.5s; }
+.sparkle:nth-child(5) { left: 50%; top: 15%; animation-delay: 1.5s; }
+.sparkle:nth-child(6) { left: 70%; top: 85%; animation-delay: 2.5s; }
+.sparkle:nth-child(7) { left: 30%; top: 50%; animation-delay: 3s; }
+.sparkle:nth-child(8) { left: 85%; top: 50%; animation-delay: 0.8s; }
+
+@keyframes sparkleFloat {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
+    20% { opacity: 0.6; }
+    50% { opacity: 0.8; transform: translateY(-30px) scale(1.2) rotate(20deg); }
+    80% { opacity: 0.3; }
+}
+
+.hero h1 {
+    font-family: "Dancing Script", cursive;
+    font-size: 5rem;
+    background: linear-gradient(135deg, #ff6b8a, #c084fc, #6ed4a0, #fb923c, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 300% 300%;
+    animation: gradientShift 5s ease infinite;
+    margin-bottom: 0.8rem;
+    line-height: 1.15;
+    text-shadow: none;
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1::after {
+    content: " 🎉";
+    -webkit-text-fill-color: initial;
+    background: none;
+}
+
+.hero .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.03em;
+    position: relative;
+    z-index: 1;
+}
+
+.hero .subtitle span {
+    display: inline-block;
+    animation: subtitlePulse 3s ease-in-out infinite;
+}
+
+@keyframes subtitlePulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.hero .countdown-box {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 1.8rem 3.5rem;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(255, 126, 179, 0.15);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.hero .countdown-box::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(255, 182, 193, 0.08), transparent, rgba(201, 177, 255, 0.08), transparent);
+    animation: rotate 8s linear infinite;
+}
+
+.hero .countdown-box .number {
+    font-family: "Dancing Script", cursive;
+    font-size: 3.8rem;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    position: relative;
+}
+
+.hero .countdown-box .label {
+    font-size: 1rem;
+    color: var(--text-light);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    position: relative;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.hero .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2.4s ease-in-out infinite;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.scroll-hint .arrow {
+    font-size: 1.3rem;
+    animation: bounce 2.4s ease-in-out infinite 0.3s;
+}
+
+/* ─── DECORATIVE DIVIDER ─── */
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2.5rem 0;
+    opacity: 0.5;
+}
+
+.divider .line {
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--pink-light), transparent);
+}
+
+.divider .icon {
+    font-size: 1.2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ─── WELCOME SECTION ─── */
+.welcome-section {
+    padding-bottom: 5rem;
+}
+
+.welcome-card {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 3.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pink), var(--lavender), var(--mint), var(--peach), var(--light-blue));
+    border-radius: 24px 24px 0 0;
+}
+
+.welcome-card .greeting {
+    font-family: "Dancing Script", cursive;
+    font-size: 2.2rem;
+    margin-bottom: 1.2rem;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.welcome-card .message {
+    color: var(--text-light);
+    line-height: 1.9;
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+}
+
+.welcome-card .btn-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 0.8rem 2rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+    font-family: "Quicksand", sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    color: white;
+    box-shadow: 0 4px 16px rgba(255, 126, 179, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 28px rgba(255, 126, 179, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-dark);
+    border: 2px solid rgba(255, 126, 179, 0.3);
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    border-color: var(--pink);
+    background: rgba(255, 126, 179, 0.08);
+    transform: translateY(-3px);
+}
+
+/* ─── LOVE LETTER ─── */
+.letter-container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 0 4rem;
+}
+
+/* ─── ENVELOPE ─── */
+.envelope-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 3rem;
+    perspective: 1200px;
+}
+
+.envelope {
+    position: relative;
+    width: 220px;
+    height: 160px;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.envelope-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 85%;
+    background: linear-gradient(135deg, var(--pink-light), var(--lavender-light));
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 8px 30px rgba(255, 126, 179, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.envelope-body::after {
+    content: "💌";
+    font-size: 2.8rem;
+    transition: transform 0.5s ease;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    border-radius: 12px 12px 0 0;
+    transform-origin: top;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 2;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .envelope-body::after {
+    content: "💖";
+    transform: scale(1.3);
+}
+
+.envelope-hint {
+    text-align: center;
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+}
+
+/* ─── LETTER CONTENT ─── */
+.letter-content {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.letter-content.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.letter-paper {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 248, 240, 0.92));
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 3.5rem 3rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+}
+
+.letter-paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--pink), var(--lavender), var(--mint), var(--peach), var(--light-blue));
+    border-radius: 24px 24px 0 0;
+}
+
+.letter-paper::after {
+    content: "💌";
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    font-size: 1.8rem;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.letter-paper .date {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.8rem;
+    text-align: right;
+    font-style: italic;
+}
+
+.letter-body {
+    font-family: "Playfair Display", serif;
+    font-size: 1.15rem;
+    line-height: 2;
+    color: var(--text-dark);
+}
+
+.letter-body p {
+    margin-bottom: 1.4rem;
+    text-indent: 1.5em;
+}
+
+.letter-body .greeting {
+    font-family: "Dancing Script", cursive;
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-indent: 0;
+}
+
+.letter-body .signoff {
+    margin-top: 2.5rem;
+    font-family: "Dancing Script", cursive;
+    font-size: 1.7rem;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-indent: 0;
+    text-align: right;
+}
+
+/* ─── GALLERY ─── */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+    padding: 0.5rem 0;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 3px solid transparent;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.gallery-item:hover {
+    transform: scale(1.04) translateY(-4px);
+    border-color: var(--pink-light);
+    box-shadow: var(--shadow-glow-pink);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.12);
+}
+
+.gallery-item .overlay {
+    position: absolute;
+    inset: 0;
+    padding: 1.8rem 1.2rem 1.2rem;
+    background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.55));
+    color: white;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: flex-end;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .gallery-item .overlay {
+        opacity: 1;
+        background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.6));
+        padding-bottom: 0.8rem;
+    }
+
+    .gallery-item:hover {
+        transform: none;
+    }
+}
+
+/* ─── LIGHTBOX ─── */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.lightbox.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 20px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    animation: lightboxIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes lightboxIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.lightbox .close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-size: 2.8rem;
+    color: white;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.3s;
+    background: none;
+    border: none;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.lightbox .close:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.15);
+    transform: rotate(90deg);
+}
+
+.lightbox .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: all 0.3s;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox .nav-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox .prev { left: 1.5rem; }
+.lightbox .next { right: 1.5rem; }
+
+.lightbox .caption {
+    position: absolute;
+    bottom: 1.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    max-width: 80%;
+    text-align: center;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── EMPTY GALLERY ─── */
+.empty-gallery {
+    text-align: center;
+    padding: 5rem 2rem;
+}
+
+.empty-gallery .icon {
+    font-size: 4.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.empty-gallery h3 {
+    font-family: "Dancing Script", cursive;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.empty-gallery p {
+    color: var(--text-light);
+    max-width: 420px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+.empty-gallery code {
+    background: rgba(179, 136, 224, 0.12);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.9em;
+    color: var(--lavender);
+}
+
+/* ─── BIRTHDAY CARD ─── */
+.card-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 88vh;
+    padding: 2rem;
+    flex-direction: column;
+}
+
+.birthday-card-wrapper {
+    perspective: 1800px;
+    width: 360px;
+    height: 500px;
+    cursor: pointer;
+    margin-bottom: 2rem;
+}
+
+.birthday-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-style: preserve-3d;
+}
+
+.birthday-card-wrapper.flipped .birthday-card-inner {
+    transform: rotateY(180deg);
+}
+
+.birthday-card-front,
+.birthday-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+.birthday-card-front {
+    background: linear-gradient(135deg, #ffd1dc, #e8d5ff, #b5ead7, #ffdab9, #b5d8eb);
+    background-size: 300% 300%;
+    animation: gradientShift 6s ease infinite;
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.birthday-card-front::before {
+    content: "🎂";
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 6rem;
+    opacity: 0.12;
+    transform: rotate(20deg);
+}
+
+.birthday-card-front::after {
+    content: "🎈";
+    position: absolute;
+    bottom: -10px;
+    left: -15px;
+    font-size: 4rem;
+    opacity: 0.1;
+    transform: rotate(-15deg);
+}
+
+.birthday-card-front .card-emoji {
+    font-size: 5.5rem;
+    margin-bottom: 0.8rem;
+    animation: float 4s ease-in-out infinite;
+}
+
+.birthday-card-front h2 {
+    font-family: "Dancing Script", cursive;
+    font-size: 2.4rem;
+    color: white;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+    line-height: 1.3;
+}
+
+.birthday-card-front .tap-hint {
+    margin-top: 1.8rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    animation: pulse 2.4s ease-in-out infinite;
+    letter-spacing: 0.05em;
+}
+
+.birthday-card-back {
+    background: linear-gradient(180deg, #ffffff, #fff8f0);
+    transform: rotateY(180deg);
+    border: 3px solid var(--pink-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.birthday-card-back::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pink), var(--lavender), var(--mint));
+}
+
+.birthday-card-back .candles {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+}
+
+.candle {
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: flicker 2.5s ease-in-out infinite;
+    position: relative;
+}
+
+.candle::after {
+    content: "🔥";
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    animation: flameDance 1.5s ease-in-out infinite;
+}
+
+.candle:nth-child(2) { animation-delay: 0.3s; }
+.candle:nth-child(3) { animation-delay: 0.6s; }
+.candle:nth-child(2)::after { animation-delay: 0.3s; }
+.candle:nth-child(3)::after { animation-delay: 0.6s; }
+
+.candle.blown {
+    filter: grayscale(0.8);
+    opacity: 0.4;
+    animation: none;
+    transform: scale(0.85) rotate(-5deg);
+}
+
+.candle.blown::after {
+    content: "💨";
+    animation: none;
+    font-size: 1.2rem;
+    top: -20px;
+}
+
+@keyframes flameDance {
+    0%, 100% { transform: translateX(-50%) scale(1) rotate(0deg); }
+    25% { transform: translateX(-50%) scale(1.1) rotate(-5deg); }
+    50% { transform: translateX(-50%) scale(0.9) rotate(3deg); }
+    75% { transform: translateX(-50%) scale(1.05) rotate(-2deg); }
+}
+
+.birthday-card-back h3 {
+    font-family: "Dancing Script", cursive;
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.8rem;
+}
+
+.birthday-card-back p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.wish-message {
+    font-size: 0.95rem;
+    color: var(--pink);
+    font-weight: 600;
+    margin-top: 0.8rem;
+    min-height: 2rem;
+}
+
+/* ─── CONFETTI ─── */
+.confetti-piece {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+/* ─── BALLOONS ─── */
+.balloon-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    font-size: 3rem;
+    animation: balloonFloat linear forwards;
+    opacity: 0.6;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+    text-align: center;
+    padding: 2.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer .heart {
+    color: var(--pink);
+    display: inline-block;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ─── CURSOR SPARKLE ─── */
+.cursor-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 1rem;
+    animation: sparkleOut 0.8s ease-out forwards;
+}
+
+@keyframes sparkleOut {
+    0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0) rotate(360deg); }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes balloonFloat {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(-115vh) rotate(8deg); opacity: 0; }
+}
+
+@keyframes flicker {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.92); }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+
+    .birthday-card-wrapper {
+        width: 300px;
+        height: 440px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.8rem 1.5rem;
+    }
+
+    .navbar .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 1rem 1.5rem;
+        gap: 0.3rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .navbar .nav-links.open {
+        display: flex;
+    }
+
+    .navbar .nav-links a {
+        padding: 0.7rem 1rem;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .hero .subtitle {
+        font-size: 1.05rem;
+    }
+
+    .hero .countdown-box {
+        padding: 1.4rem 2rem;
+    }
+
+    .hero .countdown-box .number {
+        font-size: 2.8rem;
+    }
+
+    .page-title {
+        font-size: 2.4rem;
+    }
+
+    .letter-paper {
+        padding: 2.5rem 1.8rem;
+    }
+
+    .letter-body {
+        font-size: 1.05rem;
+    }
+
+    .welcome-card {
+        padding: 2.5rem 1.8rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 0.8rem;
+    }
+
+    .birthday-card-wrapper {
+        width: 260px;
+        height: 390px;
+    }
+
+    .lightbox .nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.4rem;
+    }
+
+    .lightbox .prev { left: 0.8rem; }
+    .lightbox .next { right: 0.8rem; }
+
+    .envelope {
+        width: 170px;
+        height: 130px;
+    }
+
+    .container {
+        padding: 1.5rem 1.2rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+
+    .hero .countdown-box {
+        padding: 1.2rem 1.5rem;
+    }
+
+    .hero .countdown-box .number {
+        font-size: 2.2rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .welcome-card .greeting {
+        font-size: 1.6rem;
+    }
+
+    .btn-group {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 260px;
+        text-align: center;
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .letter-body {
+        font-size: 1rem;
+    }
+
+    .letter-body .greeting {
+        font-size: 1.5rem;
+    }
+
+    .letter-body .signoff {
+        font-size: 1.4rem;
+    }
+
+    .container {
+        padding: 1rem 1rem;
+    }
+
+    .welcome-card,
+    .letter-paper {
+        padding: 2rem 1.2rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+    }
+
+    .gallery-item {
+        border-radius: 12px;
+    }
+
+    .birthday-card-wrapper {
+        width: 240px;
+        height: 360px;
+    }
+
+    .birthday-card-front h2 {
+        font-size: 1.6rem;
+    }
+
+    .birthday-card-front .card-emoji {
+        font-size: 3.5rem;
+    }
+
+    .lightbox {
+        padding: 1rem;
+    }
+
+    .lightbox .close {
+        top: 0.8rem;
+        right: 0.8rem;
+        width: 40px;
+        height: 40px;
+        font-size: 2rem;
+    }
+
+    .envelope {
+        width: 150px;
+        height: 115px;
+    }
+
+    .envelope-body::after {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero h1 {
+        font-size: 2rem;
+        padding: 0 0.5rem;
+    }
+
+    .hero .subtitle {
+        font-size: 0.9rem;
+    }
+
+    .hero .countdown-box .number {
+        font-size: 1.8rem;
+    }
+
+    .page-title {
+        font-size: 1.6rem;
+    }
+
+    .gallery-grid {
+        gap: 0.4rem;
+    }
+
+    .birthday-card-wrapper {
+        width: 200px;
+        height: 310px;
+    }
+
+    .birthday-card-front h2 {
+        font-size: 1.3rem;
+    }
+
+    .birthday-card-front .card-emoji {
+        font-size: 2.8rem;
+    }
+
+    .candle {
+        font-size: 1.6rem;
+    }
+
+    .welcome-card,
+    .letter-paper {
+        padding: 1.5rem 1rem;
+    }
+
+    .letter-paper {
+        border-radius: 16px;
+    }
+}

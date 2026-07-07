@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block nav_card %}active{% endblock %}
+{% block title %}Your Birthday Card 🎂{% endblock %}
+
+{% block content %}
+<div class="card-page">
+    <div class="birthday-card-wrapper" id="birthdayCard">
+        <div class="birthday-card-inner">
+            <div class="birthday-card-front">
+                <div class="card-emoji">🎂</div>
+                <h2>Happy Birthday<br />Juliana!</h2>
+                <div class="tap-hint">&#9758; Tap to open &#9756;</div>
+            </div>
+            <div class="birthday-card-back">
+                <div class="candles">
+                    <span class="candle">🕯️</span>
+                    <span class="candle">🕯️</span>
+                    <span class="candle">🕯️</span>
+                </div>
+                <h3>Make a Wish!</h3>
+                <p>
+                    Tap each candle to blow it out,<br />
+                    then make your wish!
+                </p>
+                <div class="wish-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; max-width: 400px; line-height: 1.6;">
+        P.S. — I love you more than all the candles in the world. Happy Birthday, my love. ❤️
+    </p>
+</div>
+{% endblock %}

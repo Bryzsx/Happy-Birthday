@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block nav_home %}active{% endblock %}
+{% block title %}Happy Birthday Juliana! 🎉{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="sparkle-container">
+        <span class="sparkle">✨</span>
+        <span class="sparkle">🌸</span>
+        <span class="sparkle">💖</span>
+        <span class="sparkle">⭐</span>
+        <span class="sparkle">🎀</span>
+        <span class="sparkle">💕</span>
+        <span class="sparkle">✨</span>
+        <span class="sparkle">🌟</span>
+    </div>
+
+    <h1>Happy Birthday, Juliana</h1>
+    <p class="subtitle"><span>The world is brighter because you're in it</span></p>
+
+    <div class="countdown-box">
+        <div class="number">Happy Birthday! 🎂</div>
+        <div class="label">I love you so much, my love!</div>
+    </div>
+
+    <div class="scroll-hint">
+        <span>Explore more</span>
+        <span class="arrow">&#8595;</span>
+    </div>
+</section>
+
+<div class="container welcome-section">
+    <div class="divider">
+        <span class="line"></span>
+        <span class="icon">💕</span>
+        <span class="line"></span>
+    </div>
+
+    <div class="glass welcome-card reveal">
+        <div class="greeting">Welcome Beautiful</div>
+        <p class="message">
+            This little corner of the internet is made just for you.<br />
+            Explore the love letter, browse our favorite memories in the gallery,
+            and open your virtual birthday card.
+        </p>
+        <div class="btn-group">
+            <a href="/letter" class="btn btn-primary">
+                Read Your Letter &rarr;
+            </a>
+            <a href="/card" class="btn btn-secondary">
+                Open Your Card &rarr;
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
